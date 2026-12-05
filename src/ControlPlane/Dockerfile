@@ -13,7 +13,7 @@ RUN dotnet restore "src/ControlPlane/ControlPlane.csproj" --locked-mode
 COPY . .
 RUN dotnet publish "src/ControlPlane/ControlPlane.csproj" -c Release -o /app/publish /p:UseAppHost=false --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 
 COPY --from=build /app/publish .
